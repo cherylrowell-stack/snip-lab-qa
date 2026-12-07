@@ -1,0 +1,20 @@
+PASS Geometry normalizes all four drag directions
+PASS Arrow, box and numbered steps render
+PASS Redaction survives PNG round-trip at full resolution
+PASS Undo and a new capture clear prior marks
+PASS PNG disk save recovers after a locked destination
+PASS Twenty successive image replacements and exports
+PASS Zero-size marks and empty undo remain safe
+PASS Wheel zoom preserves the pointer anchor and respects limits
+PASS Scrolling the empty margin leaves the snip view unchanged
+PASS Hand and middle-button pan, Fit, and new image reset
+PASS Line maps through zoom and pan and can be undone
+PASS PNG and JPEG retain the full capture at original resolution
+PASS Slack rejects malformed credentials before upload
+PASS Copy Image preserves pixels on the Windows clipboard
+PASS Unicode paths preserve PNG and JPEG pixels and metadata
+METRIC 10 full 4K edit/export cycles elapsed_ms=713
+PASS Repeated 4K editing stays responsive
+METRIC 100 cycles gdi_growth=0 user_growth=0
+PASS Repeated capture disposal bounds resource growth
+PASS Editor action controls expose readable accessibility labels

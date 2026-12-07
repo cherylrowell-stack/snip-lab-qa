@@ -1,0 +1,53 @@
+name: Windows smoke and regression
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      suite:
+        description: Test suite to run
+        type: choice
+        options: [Smoke, Regression, Full]
+        default: Smoke
+
+permissions:
+  contents: read
+
+concurrency:
+  group: qa-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  windows-qa:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-2022, windows-2025]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Build the Windows release candidate
+        shell: pwsh
+        run: |
+          $compiler = "$env:SystemRoot\Microsoft.NET\Framework64\v4.0.30319\csc.exe"
+          & $compiler /nologo /target:winexe /optimize+ /out:Snip-Lab-0.2.0-beta.exe /win32icon:Snip-Lab.ico /r:System.Windows.Forms.dll /r:System.Drawing.dll /r:System.Web.Extensions.dll .\Source\QA-Snip.cs .\Source\Slack.cs .\Source\AppInfo.cs
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Run smoke, regression or full checks
+        shell: pwsh
+        env:
+          QA_SUITE: ${{ inputs.suite || 'Full' }}
+        run: ./tests/Run-SnipLabRegression.ps1 -Suite $env:QA_SUITE
+      - name: Upload reports
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v5
+        with:
+          name: snip-lab-${{ matrix.os }}-${{ github.run_attempt }}
+          path: test-results/
+          retention-days: 14
+          if-no-files-found: warn

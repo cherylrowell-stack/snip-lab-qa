@@ -21,3 +21,4 @@ The canvas harness starts with a 200 × 120 synthetic bitmap displayed at half s
 ## Next evidence
 
 Run the [release smoke test](../test-plans/windows-release-smoke.md) with the actual ZIP. Record before-and-after synthetic evidence for the margin and pointer checks, including the monitor scaling and candidate hash.
+

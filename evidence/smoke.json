@@ -1,0 +1,23 @@
+{
+  "suite": "Smoke",
+  "timestampUtc": "2026-12-07T16:10:59.0539975Z",
+  "windows": "26H2 26300.10075",
+  "sourceHashes": [
+    {
+      "Hash": "EFB38283BB2CA08C3FEA14549ED54B63B08922D14CEA8F234363E1958471039C",
+      "File": "QA-Snip.cs"
+    },
+    {
+      "Hash": "5C0DA8E7FD83A5262E467CAD5FC6470C64315FDAC1601E96AE4B20EF88053AE2",
+      "File": "Slack.cs"
+    },
+    {
+      "Hash": "03B7E4C269548595A282EA5202440E697919A983A355782545B4E2D6775AFD4B",
+      "File": "AppInfo.cs"
+    }
+  ],
+  "passed": 4,
+  "failed": 0,
+  "exitCode": 0,
+  "clipboard": false
+}

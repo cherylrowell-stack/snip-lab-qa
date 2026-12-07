@@ -4,6 +4,12 @@ This matrix turns the current focused checks into a risk-based regression plan f
 
 ## Current evidence
 
+On 7 December 2026, the expanded suite passed four smoke checks and 17 Full
+checks locally, or 18 with clipboard enabled. GitHub Full and user-triggered
+Smoke jobs passed on Windows Server 2022 and 2025. The runnable harness is
+in `tests/`, with the source snapshot in `Source/`.
+[Latest evidence](../evidence/2026-12-07-results.md)
+
 The 0.2.0 zoom-fix baseline passed 13 of 13 default component checks on 4 December 2026 on Windows 11 26H2 Home, build 26300.10075. This includes the zoom component checks. It does not establish that the release ZIP, clean-account launch, timer flow, or all export formats have passed. The existing [Windows release smoke test](windows-release-smoke.md) is awaiting execution against the candidate package.
 
 ## Regression matrix
@@ -29,5 +35,9 @@ For each release run, record the candidate version and ZIP SHA-256, Windows edit
 
 ## Related work
 
+- [Full functional and non-functional release suite](../snip-test-release-suite.md)
+- [Automated workflow](../.github/workflows/qa.yml)
+
 - [Zoom-margin regression case study](../case-studies/zoom-margin-regression.md)
 - [Windows release smoke test](windows-release-smoke.md)
+

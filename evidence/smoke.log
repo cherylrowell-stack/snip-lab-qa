@@ -1,0 +1,4 @@
+PASS Editor opens with correct initial action states
+PASS Arrow, box and numbered steps render
+PASS Redaction survives PNG round-trip at full resolution
+PASS PNG and JPEG retain the full capture at original resolution
